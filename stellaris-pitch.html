@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stellaris VP · Consumer Brands · Varchas Manohar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+
+:root{
+  --bg:#fafaf8;
+  --bg2:#f2f2ee;
+  --bg3:#e8e8e2;
+  --ink:#141412;
+  --ink2:#2c2c28;
+  --ink3:#7a7a72;
+  --rule:#d8d8d0;
+  --navy:#0f1f3d;
+  --navy-pale:#e8edf5;
+  --gold:#b8860b;
+  --gold-pale:#faf4e0;
+  --green:#1a4a2e;
+  --green-pale:#e5f0ea;
+  --red:#8b1a1a;
+  --red-pale:#f5e8e8;
+  --teal:#0d4a4a;
+  --teal-pale:#e0f0f0;
+  --mamaearth:#c4500a;
+  --mamaearth-pale:#faf0e8;
+}
+
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+/* NAV */
+.nav{
+  position:sticky;top:0;z-index:99;
+  background:var(--navy);
+  height:48px;
+  display:flex;align-items:center;
+  justify-content:space-between;
+  padding:0 48px;
+}
+.nav-id{
+  font-family:'DM Mono',monospace;
+  font-size:11px;letter-spacing:.06em;
+  color:#aaa;
+}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{
+  font-family:'DM Mono',monospace;
+  font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  color:#666;text-decoration:none;transition:color .15s;
+}
+.nav-links a:hover{color:#aaa}
+
+/* HERO */
+.hero{
+  background:var(--navy);
+  padding:80px 48px 72px;
+  position:relative;
+  overflow:hidden;
+}
+.hero::after{
+  content:'';
+  position:absolute;
+  top:0;right:0;
+  width:40%;height:100%;
+  background:linear-gradient(135deg,transparent 40%,rgba(255,255,255,.03));
+  pointer-events:none;
+}
+.hero-pre{
+  font-family:'DM Mono',monospace;
+  font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;
+  color:#4a6080;margin-bottom:28px;
+  display:flex;align-items:center;gap:14px;
+}
+.hero-pre::after{content:'';flex:0 0 36px;height:1px;background:#2a3a5a}
+.hero h1{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(38px,5vw,64px);
+  line-height:1.06;font-weight:400;
+  color:#e8ecf5;
+  max-width:820px;margin-bottom:24px;
+}
+.hero h1 em{font-style:italic;color:#8aaccc}
+.hero-sub{
+  font-size:16px;line-height:1.78;
+  color:#8896a8;max-width:520px;
+  margin-bottom:40px;
+}
+.hero-chips{display:flex;gap:0;border:1px solid #1e3050;width:fit-content}
+.chip{
+  font-family:'DM Mono',monospace;
+  font-size:10px;letter-spacing:.05em;text-transform:uppercase;
+  color:#4a6080;padding:8px 18px;
+  border-right:1px solid #1e3050;
+}
+.chip:last-child{border-right:none}
+
+/* WRAP */
+.wrap{
+  max-width:1080px;margin:0 auto;
+  padding:80px 48px;
+  border-bottom:1px solid var(--rule);
+}
+
+/* SECTION LABELS */
+.s-label{
+  font-family:'DM Mono',monospace;
+  font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink3);margin-bottom:16px;
+  display:flex;align-items:center;gap:10px;
+}
+.s-label::after{content:'';flex:0 0 32px;height:1px;background:var(--rule)}
+
+h2{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(26px,3.5vw,42px);
+  font-weight:400;line-height:1.14;
+  color:var(--ink);margin-bottom:22px;
+}
+h2 em{font-style:italic;color:var(--navy)}
+
+.prose{
+  font-size:15.5px;line-height:1.82;
+  color:var(--ink2);max-width:680px;
+}
+.prose+.prose{margin-top:14px}
+
+/* MAMAEARTH PLAYBOOK */
+.playbook{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:1px;background:var(--rule);
+  border:1px solid var(--rule);
+  margin:32px 0;
+}
+.pb{background:var(--bg);padding:28px 24px}
+.pb-n{
+  font-family:'DM Serif Display',serif;
+  font-size:40px;font-weight:400;
+  color:var(--mamaearth);line-height:1;margin-bottom:10px;
+}
+.pb-label{
+  font-family:'DM Mono',monospace;
+  font-size:9.5px;text-transform:uppercase;
+  letter-spacing:.08em;color:var(--ink3);
+  margin-bottom:8px;
+}
+.pb-body{font-size:13.5px;color:var(--ink2);line-height:1.65}
+
+/* PORT MAP TABLE */
+.port-table{
+  width:100%;border-collapse:collapse;
+  font-size:12.5px;margin:28px 0;
+}
+.port-table th{
+  background:var(--navy);
+  color:#aab8cc;
+  font-family:'DM Mono',monospace;
+  font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;
+  padding:11px 14px;text-align:left;
+  border-right:1px solid #1e3050;
+  font-weight:500;
+}
+.port-table th:last-child{border-right:none}
+.port-table td{
+  padding:11px 14px;
+  border-bottom:1px solid var(--rule);
+  border-right:1px solid var(--rule);
+  vertical-align:middle;
+}
+.port-table td:last-child{border-right:none}
+.port-table tr:nth-child(even) td{background:var(--bg2)}
+.port-table tr:nth-child(odd) td{background:var(--bg)}
+.port-co{font-weight:600;color:var(--ink)}
+.port-desc{color:var(--ink2)}
+.port-angle{color:var(--ink3);font-size:12px}
+.tag{
+  display:inline-block;
+  font-family:'DM Mono',monospace;
+  font-size:9px;letter-spacing:.04em;text-transform:uppercase;
+  padding:2px 8px;border:1px solid;
+  white-space:nowrap;
+}
+.t-broken{background:var(--red-pale);border-color:#e8b8b8;color:var(--red)}
+.t-clean{background:var(--green-pale);border-color:#b5c8be;color:var(--green)}
+.t-identity{background:var(--navy-pale);border-color:#b8c8d8;color:var(--navy)}
+.t-innovation{background:var(--teal-pale);border-color:#b0d0d0;color:var(--teal)}
+.t-values{background:var(--gold-pale);border-color:#e0c878;color:var(--gold)}
+
+/* OBS BULLETS */
+.obs{
+  list-style:none;display:flex;flex-direction:column;
+  gap:10px;max-width:700px;margin-top:20px;
+}
+.obs li{
+  font-size:15px;line-height:1.75;color:var(--ink2);
+  padding-left:20px;border-left:2px solid var(--rule);
+}
+
+/* GAP SECTION */
+.gap-block{margin-top:56px}
+.gap-block+.gap-block{margin-top:72px;padding-top:72px;border-top:1px solid var(--rule);background:var(--bg);}
+
+.gap-header{
+  display:flex;align-items:flex-start;
+  justify-content:space-between;gap:32px;margin-bottom:28px;
+}
+.gap-title-block{flex:1}
+.gap-num{
+  font-family:'DM Mono',monospace;
+  font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink3);margin-bottom:10px;
+}
+.gap-title{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(28px,3.2vw,40px);
+  font-weight:400;line-height:1.12;
+  color:var(--ink);margin-bottom:10px;
+}
+.gap-title em{font-style:italic;color:var(--navy)}
+.gap-sub{font-size:14px;color:var(--ink3);line-height:1.55}
+
+.stat-box{
+  flex:0 0 210px;
+  background:var(--navy);
+  border:1px solid var(--navy);
+  padding:22px 20px;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.stat-n{
+  font-family:'DM Serif Display',serif;
+  font-size:36px;font-weight:400;
+  color:#e8ecf5;line-height:1;margin-bottom:4px;
+}
+.stat-l{font-size:12px;color:#8896a8;line-height:1.45}
+.stat-src{
+  font-family:'DM Mono',monospace;
+  font-size:9px;color:#3a5070;
+  margin-top:8px;display:block;
+}
+.stat-src a{color:#4a6a8a;text-decoration:none}
+.stat-src a:hover{color:#8aaccc}
+
+.gap-body{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:32px;margin-top:28px;
+}
+.gap-col h3{
+  font-family:'DM Mono',monospace;
+  font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink3);margin-bottom:14px;
+  padding-bottom:10px;border-bottom:1px solid var(--rule);
+}
+.gap-text{font-size:14.5px;line-height:1.78;color:var(--ink2)}
+.gap-text+.gap-text{margin-top:12px}
+
+.gap-stats{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:1px;background:var(--rule);
+  border:1px solid var(--rule);margin-top:24px;
+}
+.gs{background:var(--bg);padding:16px 14px}
+.gs-n{
+  font-family:'DM Serif Display',serif;
+  font-size:26px;font-weight:400;color:var(--navy);line-height:1;margin-bottom:4px;
+}
+.gs-l{font-size:11.5px;color:var(--ink3);line-height:1.4}
+.gs-src{
+  font-family:'DM Mono',monospace;
+  font-size:9px;display:block;margin-top:5px;
+}
+.gs-src a{color:var(--ink3);text-decoration:none}
+.gs-src a:hover{color:var(--ink)}
+
+/* PLAYBOOK FIT BADGE */
+.playbook-fit{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 16px;
+  border:1px solid var(--mamaearth);
+  background:var(--mamaearth-pale);
+  margin-bottom:20px;
+}
+.playbook-fit span{
+  font-family:'DM Mono',monospace;
+  font-size:10px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--mamaearth);
+}
+
+/* CASE STUDIES */
+.cs-block{margin-top:36px}
+.cs-label{
+  font-family:'DM Mono',monospace;
+  font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink3);padding-bottom:10px;
+  border-bottom:1px solid var(--rule);
+}
+.cs-row{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:0;background:var(--bg);
+  border:1px solid var(--rule);border-top:none;
+}
+.cs{background:var(--bg);padding:18px 16px;display:flex;flex-direction:column;border-right:1px solid var(--rule);}
+.cs:last-child{border-right:none;}
+.cs-desc{font-size:12px;color:var(--ink3);line-height:1.6;flex:1;}
+.cs-name{font-weight:600;font-size:13.5px;color:var(--ink);margin-bottom:4px}
+.cs-desc{font-size:12px;color:var(--ink3);line-height:1.6}
+.cs-tag{
+  display:inline-block;margin-top:8px;
+  font-family:'DM Mono',monospace;
+  font-size:9px;letter-spacing:.04em;text-transform:uppercase;
+  padding:2px 8px;border:1px solid;
+}
+.ct-seed{background:var(--green-pale);border-color:#b5c8be;color:var(--green)}
+.ct-series{background:var(--navy-pale);border-color:#b8c8d8;color:var(--navy)}
+.ct-boot{background:var(--bg3);border-color:var(--rule);color:var(--ink3)}
+.ct-acq{background:var(--gold-pale);border-color:#e0c878;color:var(--gold)}
+
+/* SRC LINE */
+.src-line{
+  font-family:'DM Mono',monospace;
+  font-size:9.5px;letter-spacing:.04em;
+  color:var(--ink3);
+  background:var(--bg);
+  border-top:1px solid var(--rule);
+  margin-top:40px;padding-top:14px;
+  text-transform:uppercase;
+  line-height:2;
+  display:block;
+  white-space:normal;
+}
+.src-line a{color:var(--ink3);text-decoration:none;white-space:nowrap;}
+.src-line a:hover{color:var(--ink)}
+
+/* WHY ME */
+.why-list{
+  display:flex;flex-direction:column;gap:0;
+  border:1px solid var(--rule);margin:28px 0;
+}
+.why-item{
+  padding:22px 26px;
+  border-bottom:1px solid var(--rule);
+  display:grid;grid-template-columns:auto 1fr;
+  gap:24px;align-items:start;
+}
+.why-item:last-child{border-bottom:none}
+.why-n{
+  font-family:'DM Serif Display',serif;
+  font-size:30px;font-weight:400;
+  color:var(--rule);line-height:1;padding-top:2px;
+}
+.why-label{
+  font-family:'DM Mono',monospace;
+  font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink3);margin-bottom:5px;
+}
+.why-head{font-weight:600;font-size:14px;color:var(--ink);margin-bottom:5px}
+.why-body{font-size:13.5px;color:var(--ink2);line-height:1.72}
+
+.contrib{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:1px;background:var(--rule);
+  border:1px solid var(--rule);margin:28px 0;
+}
+.cc{background:var(--bg);padding:22px}
+.cc-title{font-weight:600;font-size:14px;color:var(--ink);margin-bottom:7px}
+.cc-body{font-size:13px;color:var(--ink2);line-height:1.7}
+
+/* CTA */
+.cta{background:var(--navy);padding:88px 48px}
+.cta-in{max-width:1080px;margin:0 auto}
+.cta-in h2{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(30px,4vw,50px);
+  font-weight:400;color:#e8ecf5;margin-bottom:18px;
+}
+.cta-in h2 em{font-style:italic;color:#8aaccc}
+.cta-body{font-size:16px;line-height:1.75;color:#6a7a8a;max-width:460px;margin-bottom:32px}
+.cta-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{
+  display:inline-block;
+  font-family:'DM Mono',monospace;
+  font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  padding:13px 28px;text-decoration:none;
+  transition:all .15s;border:1px solid;
+}
+.btn-p{background:#e8ecf5;color:var(--navy);border-color:#e8ecf5}
+.btn-p:hover{background:#fff;border-color:#fff}
+.btn-s{background:transparent;color:#4a5a6a;border-color:#1e3050}
+.btn-s:hover{color:#8aaccc;border-color:#2a4060}
+
+@media(max-width:720px){
+  .nav{padding:0 20px}.nav-links{display:none}
+  .hero,.wrap{padding:52px 20px}
+  .playbook{grid-template-columns:1fr}
+  .gap-header{flex-direction:column}
+  .gap-body{grid-template-columns:1fr}
+  .gap-stats,.cs-row,.contrib{grid-template-columns:1fr 1fr}
+  .cta{padding:60px 20px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <span class="nav-id">Varchas Manohar · Stellaris VP · Consumer Brands</span>
+
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-pre">Consumer Brands · Stellaris Venture Partners · 2026</div>
+  <h1>I studied the Stellaris<br>consumer brands portfolio.<br><em>Here are five opportunity gaps worth looking at.</em></h1>
+  <p class="hero-sub">I mapped the Stellaris consumer brands portfolio by category and price positioning, and found five fast-growing sub-categories with opportunity gaps worth looking at.</p>
+  <div class="hero-chips">
+    <span class="chip">5 port cos mapped</span>
+    <span class="chip">5 gaps identified</span>
+    <span class="chip">20 brands studied</span>
+    <span class="chip">Bengaluru · May 2026</span>
+  </div>
+</header>
+
+<!-- 01 PLAYBOOK -->
+<section class="wrap" id="portfolio">
+  <div class="s-label">01 / Consumer Brands Portfolio</div>
+  <h2>Five companies.<br><em>Mapped by category and price positioning.</em></h2>
+  <p class="prose" style="margin-bottom:28px;">Stellaris has backed five consumer brands companies across personal care, home and lifestyle, fashion, and electronics. Here is how they map.</p>
+
+  <table class="port-table">
+    <thead>
+      <tr>
+        <th>Company</th>
+        <th>What they do</th>
+        <th>Category</th>
+        <th>Price positioning</th>
+        <th>Entry stage</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="port-co">Mamaearth</span></td>
+        <td><span class="port-desc">Safe and natural personal care and beauty</span></td>
+        <td><span class="tag t-clean">Personal Care</span></td>
+        <td><span class="tag t-identity">Accessible</span></td>
+        <td>Series A <span style="font-family:'DM Mono',monospace;font-size:9px;color:var(--ink3);">exited</span></td>
+      </tr>
+      <tr>
+        <td><span class="port-co">Nestasia</span></td>
+        <td><span class="port-desc">Modern home decor, kitchen and lifestyle</span></td>
+        <td><span class="tag t-identity">Home and Lifestyle</span></td>
+        <td><span class="tag t-innovation">Mid-market</span></td>
+        <td>Series A</td>
+      </tr>
+      <tr>
+        <td><span class="port-co">Zouk</span></td>
+        <td><span class="port-desc">100% vegan bags, wallets and luggage</span></td>
+        <td><span class="tag t-values">Fashion and Accessories</span></td>
+        <td><span class="tag t-innovation">Mid-market</span></td>
+        <td>Series A</td>
+      </tr>
+      <tr>
+        <td><span class="port-co">Outzidr</span></td>
+        <td><span class="port-desc">Gen Z going-out fashion brand</span></td>
+        <td><span class="tag t-values">Fashion and Accessories</span></td>
+        <td><span class="tag t-identity">Accessible</span></td>
+        <td>Idea</td>
+      </tr>
+      <tr>
+        <td><span class="port-co">Lumio</span></td>
+        <td><span class="port-desc">India's next-generation smart electronics brand</span></td>
+        <td><span class="tag t-innovation">Electronics</span></td>
+        <td><span class="tag t-innovation">Mid-market</span></td>
+        <td>Idea</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p style="font-family:'DM Mono',monospace;font-size:9.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:14px;">Initial observations</p>
+  <ul class="obs">
+    <li>Two of the five companies are in fashion and accessories (Zouk, Outzidr), one in home and lifestyle (Nestasia), one in personal care (Mamaearth, exited), and one in electronics (Lumio). No concentration in any single category.</li>
+    <li>Mid-market and accessible price positioning cover four of five companies. Premium is only Lumio.</li>
+    <li>Health, nutrition, and beverages sit outside the current portfolio, which is where I think the most interesting next bets are.</li>
+  </ul>
+</section>
+
+
+<!-- 03 GAPS -->
+<section class="wrap" id="gaps">
+  <div class="s-label">02 / Five Gaps</div>
+  <h2>Five fast-growing sub-categories<br><em>with opportunity gaps worth looking at.</em></h2>
+  <p class="prose">Each one is growing fast, underfunded relative to that growth, and a category Stellaris hasn't moved into yet. The gap in each case is specific, not broad.</p>
+
+  <!-- GAP 1: PREVENTIVE SUPPLEMENTS -->
+  <div class="gap-block">
+    <div class="gap-header">
+      <div class="gap-title-block">
+        <div class="gap-num">Gap 01</div>
+          <div class="gap-title">Preventive Healthcare<br><em>Supplements</em></div>
+        <div class="gap-sub">Multivitamins, omega-3, magnesium, Vitamin D, daily habit products with clean-label gap</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-n">12.31%</div>
+        <div class="stat-l">CAGR India dietary supplements market 2026 to 2034, from Rs 201B in 2025 to Rs 572B by 2034</div>
+        <span class="stat-src"><a href="https://www.imarcgroup.com/india-dietary-supplements-market" target="_blank">IMARC Group</a></span>
+      </div>
+    </div>
+
+    <div class="gap-body">
+      <div class="gap-col">
+        <h3>What I noticed</h3>
+        <p class="gap-text">The preventive supplements shelf in India is dominated by Himalaya, Dabur, Amway, Herbalife, Abbott, and Patanjali, all confirmed as the key market players by IMARC, Custom Market Insights, and Grand View Research. Not one of them tells you why you need a specific dose, what form of magnesium they use and why it absorbs better, or whether their omega-3 is third-party tested for heavy metals. The consumer is buying on brand trust built over decades, not on ingredient transparency.</p>
+        <p class="gap-text">The Whole Truth changed this for protein. It put every ingredient, every gram, every percentage on the front of the pack. The result: a loyal consumer community of label-readers. <strong>The same consumer is buying multivitamins, omega-3, and magnesium every month from the exact brands they distrust.</strong> Nobody has built The Whole Truth equivalent for daily supplements at scale yet.</p>
+        <p class="gap-text">The India-specific angle makes the opportunity more acute. 70-80% of Indians are Vitamin D deficient. Iron deficiency anaemia affects 53% of women. Omega-3 intake across India is a fraction of recommended levels. Documented, sourced deficiency profiles, and yet no brand formulates specifically around them.</p>
+      </div>
+      <div class="gap-col">
+        <h3>Why I think now</h3>
+        <div class="gap-stats">
+          <div class="gs">
+            <div class="gs-n">70-80%</div>
+            <div class="gs-l">of Indians are Vitamin D deficient, one of the highest rates globally</div>
+            <span class="gs-src"><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3098920/" target="_blank">NCBI / PubMed</a></span>
+          </div>
+          <div class="gs">
+            <div class="gs-n">38%</div>
+            <div class="gs-l">market share held by vitamins and minerals segment in India dietary supplements in 2025</div>
+            <span class="gs-src"><a href="https://www.imarcgroup.com/india-dietary-supplements-market" target="_blank">IMARC Group</a></span>
+          </div>
+          <div class="gs">
+            <div class="gs-n">Rs 572B</div>
+            <div class="gs-l">projected India dietary supplements market by 2034, up from Rs 201B in 2025</div>
+            <span class="gs-src"><a href="https://www.imarcgroup.com/india-dietary-supplements-market" target="_blank">IMARC Group</a></span>
+          </div>
+          <div class="gs">
+            <div class="gs-n">22%</div>
+            <div class="gs-l">CAGR India preventive healthcare sector 2022-25, projected to reach $197B (Redseer/Chiratae 2022)</div>
+            <span class="gs-src"><a href="https://redseer.com/reports/state-of-preventive-health-in-india/" target="_blank">Redseer via Chiratae Ventures</a></span>
+          </div>
+        </div>
+        <p class="gap-text" style="margin-top:16px;">Stellaris EP 6 "The Future of Health" explicitly asks "what's the protein of 2030?" and covers new form factors, gummies, sachets, effervescents, as the next wave. Beyond multivitamins and omega-3, three sub-categories within preventive supplements are growing fastest and most underfunded: <strong>vegan supplements</strong> (plant-based Vitamin D3, B12, algae-based omega-3 — no Indian brand owns this specifically), <strong>collagen and beauty-from-within</strong> (Fireside Ventures has called it the fastest-growing BPC adjacency), and <strong>pre and postbiotic supplements</strong> (The Good Bug has proved the gut health consumer exists, raising Rs 100cr in May 2025, but they play in functional foods and drinks — kombucha, kefir, synbiotics. The targeted daily supplement format, prebiotic capsules and postbiotic sachets as a daily habit, is still open). None of these have a dominant Indian D2C brand at the supplement layer.</p>
+      </div>
+    </div>
+
+    <div class="cs-block">
+      <div class="cs-label">Brands building in this space</div>
+      <div class="cs-row">
+        <div class="cs">
+          <div class="cs-name">Wellbeing Nutrition</div>
+          <div class="cs-desc">Science-backed supplements in melts, patches, and sachets. HUL-backed. Rs 170cr revenue FY25, 25% from offline. HUL's entry signals the category is tipping toward D2C brand-first from pharmacy-first distribution.</div>
+          <span class="cs-tag ct-series">Series B / HUL</span>
+        </div>
+        <div class="cs">
+          <div class="cs-name">Wellversed (Wellcore)</div>
+          <div class="cs-desc">Parent company behind Wellcore, Ketofy, YouWeFit, and Zero Sugar. Raised ~$10M. Rs 36cr revenue in FY2023, 184% YoY growth. One of the few Indian D2C supplement companies building a multi-brand wellness platform.</div>
+          <span class="cs-tag ct-series">Series A / $10M raised</span>
+        </div>
+        <div class="cs">
+          <div class="cs-name">HK Vitals</div>
+          <div class="cs-desc">D2C supplement brand under HealthKart. Multivitamins, omega-3, biotin, collagen, magnesium, Vitamin D3 — all formulated for the Indian consumer. $102M revenue FY2023. HealthKart raised $153M in November 2024 led by ChrysCapital. Pure brand-first, research-driven positioning across D2C and quick-commerce.</div>
+          <span class="cs-tag ct-series">HealthKart / $153M raised</span>
+        </div>
+        <div class="cs">
+          <div class="cs-name">Plix</div>
+          <div class="cs-desc">Plant-based supplements across skin, hair, weight, and daily wellness. Marico acquired majority stake at Rs 635cr valuation in 2023. The FMCG acquisition signals how strategically incumbents are buying this shelf position, identical to what happened with Mamaearth.</div>
+          <span class="cs-tag ct-acq">Majority / Marico</span>
+        </div>
+      </div>
+    </div>
+    <div class="src-line">Sources: <a href="https://www.imarcgroup.com/india-dietary-supplements-market" target="_blank">IMARC Group / Dietary Supplements</a> <span style="color:var(--rule);padding:0 6px;">·</span> <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3098920/" target="_blank">NCBI / Vitamin D Deficiency India</a> <span style="color:var(--rule);padding:0 6px;">·</span> <a href="https://redseer.com/reports/state-of-preventive-health-in-india/" target="_blank">Redseer / Chiratae Ventures 2022</a> <span style="color:var(--rule);padding:0 6px;">·</span> <a href="https://www.marketresearchfuture.com/reports/india-dietary-supplements-market-46394" target="_blank">Market Research Future</a></div>
+  </div>
+
+  <!-- GAP 2: PERFORMANCE NUTRITION -->
+  <div class="gap-block">
+    <div class="gap-header">
+      <div class="gap-title-block">
+        <div class="gap-num">Gap 02</div>
+          <div class="gap-title">Performance Nutrition<br><em>and Recovery</em></div>
+        <div class="gap-sub">Electrolytes, recovery drinks, and clean-label sports nutrition for the Indian endurance athlete</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-n">13%</div>
+        <div class="stat-l">CAGR India sports nutrition market 2026 to 2033, from $678.7M in 2025 to $1.8B by 2033</div>
+        <span class="stat-src"><a href="https://www.grandviewresearch.com/horizon/outlook/sports-nutrition-market/india" target="_blank">Grand View Research</a></span>
+      </div>
+    </div>
+
+    <div class="gap-body">
+      <div class="gap-col">
+        <h3>What I noticed</h3>
+        <p class="gap-text">Mumbai Hyrox sold 12,000 tickets in one hour on May 14, 2026, documented by Dilip Kumar of Rainmatter on Twitter. Tata Mumbai Marathon had 60,000+ participants in 2025. Bengaluru and Delhi half marathons are oversubscribed. Devils Circuit runs 10+ events a year. The Indian endurance athlete is not a niche consumer. They are a fast-growing, urban, high-income, high-spending segment that did not exist at scale five years ago. Badminton, swimming, pickleball, and rock climbing are now weekend staples for this cohort, not just gym and running. Badminton, swimming, pickleball, and rock climbing are all seeing rapid weekend participation growth in urban India, expanding the active consumer base well beyond gyms and running events.</p>
+        <p class="gap-text"><strong>MuscleBlaze, the dominant sports nutrition brand, is built for the bodybuilder.</strong> Protein powder for mass gain, creatine for strength training. The runner, the Hyrox participant, the cyclist, the weekend warrior doing obstacle courses, they need electrolytes formulated for Indian heat and humidity, recovery nutrition that works with Indian food habits, and pre-workout that doesn't assume a Western diet baseline. No brand has built that yet.</p>
+        <p class="gap-text">The clean-label angle is the same as preventive supplements. The fitness-conscious Indian athlete reads labels. She follows Food Pharmer. She wants to know what's in her electrolyte sachet, why each ingredient is there, and what the dose is. No Indian performance nutrition brand has made ingredient transparency its core identity.</p>
+      </div>
+      <div class="gap-col">
+        <h3>The data behind it</h3>
+        <div class="gap-stats">
+          <div class="gs">
+            <div class="gs-n">35%</div>
+            <div class="gs-l">rise in fitness participation in India in 2024, per Fit India Movement annual report</div>
+            <span class="gs-src"><a href="https://fitindia.gov.in/" target="_blank">Fit India Movement 2024</a></span>
+          </div>
+          <div class="gs">
+            <div class="gs-n">12,000</div>
+            <div class="gs-l">tickets sold for Mumbai Hyrox in 1 hour, May 14 2026</div>
+            <span class="gs-src"><a href="https://x.com/kmr_dilip/status/2054892850672963973" target="_blank">Dilip Kumar / @kmr_dilip</a></span>
+          </div>
+          <div class="gs">
+            <div class="gs-n">13%</div>
+            <div class="gs-l">CAGR India sports nutrition market 2026 to 2033, $678.7M to $1.8B</div>
+            <span class="gs-src"><a href="https://www.grandviewresearch.com/horizon/outlook/sports-nutrition-market/india" target="_blank">Grand View Research</a></span>
+          </div>
+          <div class="gs">
+            <div class="gs-n">11.49%</div>
+            <div class="gs-l">CAGR India sports nutrition market 2025 to 2030, per MarkNtel Advisors</div>
+            <span class="gs-src"><a href="https://www.marknteladvisors.com/research-library/india-sports-nutrition-market.html" target="_blank">MarkNtel Advisors</a></span>
+          </div>
+        </div>
+        <p class="gap-text" style="margin-top:16px;">The category is also inherently QC-native. Electrolyte sachets and recovery drinks are high-frequency, low-AOV products built for 10-minute delivery.</p>
+      </div>
+    </div>
+
+    <div class="cs-block">
+      <div class="cs-label">Brands building in this space</div>
+      <div class="cs-row">
+        <div class="cs">
+          <div class="cs-name">Fast&Up</div>
+          <div class="cs-desc">Effervescent sports nutrition, hydration, recovery, protein. Clean formulations, growing D2C. Positioned as science-backed but not yet built specifically around the Indian endurance athlete as the ICP.</div>
+          <span class="cs-tag ct-series">Series A</span>
+        </div>
+        <div class="cs">
+          <div class="cs-name">Liquid IV (global reference)</div>
+          <div class="cs-desc">US hydration brand acquired by Unilever in 2020. Built on the Cellular Transport Technology claim for faster electrolyte absorption. Now in 50+ countries. Proves that a science-backed, clean-label hydration brand can scale globally from a single product. A dominant equivalent built specifically for the Indian endurance athlete does not exist yet.</div>
+          <span class="cs-tag ct-series">Unilever / Global</span>
+        </div>
+        <div class="cs">
+          <div class="cs-name">BeastLife</div>
+          <div class="cs-desc">Co-founded in 2024 by Gaurav Taneja (fitness influencer) and Raj Vikram Gupta (former Mamaearth executive). Protein supplements, creatine, and multivitamins. Rs 36cr FY25, Rs 100cr FY26. Raised Rs 20cr in 2026. D2C-first, QC-native, with clean formulations and quick-commerce distribution as the primary channel.</div>
+          <span class="cs-tag ct-series">Seed / Rs 20cr raised</span>
+        </div>
+        <div class="cs">
+        <div class="cs">
+          <div class="cs-name">Supply6</div>
+          <div class="cs-desc">Bengaluru-based daily nutrition brand. Supply6 Salts is a zero-sugar hydration mix for everyday activity. Also makes Supply6 360 (63+ nutrient daily sachet) and a Daily Energy Gel. Raised $2.44M total across 5 rounds. Kriti Sanon joined as investor and brand ambassador in December 2025. 45% repeat purchase rate, 2L+ customers.</div>
+          <span class="cs-tag ct-seed">Seed / $2.44M total</span>
+      </div>
+    </div>
+    <div class="src-line">Sources: <a href="https://www.marketresearchfuture.com/reports/india-sports-nutrition-market-47216" target="_blank">Market Research Future</a> <span style="color:var(--rule);padding:0 6px;">·</span> <a href="https://www.grandviewresearch.com/horizon/outlook/sports-nutrition-market/india" target="_blank">Grand View Research</a> <span style="color:var(--rule);padding:0 6px;">·</span> <a href="https://fitindia.gov.in/" target="_blank">Fit India Movement 2024</a> <span style="color:var(--rule);padding:0 6px;">·</span> <a href="https://x.com/kmr_dilip/status/2054892850672963973" target="_blank">Dilip Kumar / @kmr_dilip, May 14 2026</a> <span style="color:var(--rule);padding:0 6px;">·</span> <a href="https://www.marknteladvisors.com/research-library/india-sports-nutrition-market.html" target="_blank">MarkNtel Advisors</a></div>
+  </div>
+
+  <!-- GAP 3: RTD COFFEE -->
+  <div class="gap-block">
+    <div class="gap-header">
+      <div class="gap-title-block">
+        <div class="gap-num">Gap 03</div>
+          <div class="gap-title">RTD Coffee<br><em>Indian-First Cold Brew</em></div>
+        <div class="gap-sub">QC-native, Indian taste profiles, built for on-the-go urban consumption, not a café brand selling cans as an afterthought</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-n">18.45%</div>
+        <div class="stat-l">India RTD coffee market growth 2024 to 2028, reaching $175M (Statista)</div>
+        <span class="stat-src"><a href="https://coffeeboard.gov.in/Publications/Coffee_Consumption_2023.pdf" target="_blank">Coffee Board of India / CRISIL 2023</a></span>
+      </div>
+    </div>
+
+    <div class="gap-body">
+      <div class="gap-col">
+        <h3>What I noticed</h3>
+        <p class="gap-text">India is primarily a tea-drinking nation. Coffee consumer penetration sits at roughly 44% nationally, with 75-80% of consumption still concentrated in South India. But the direction is clear: specialty coffee is growing at 13.6% CAGR from 2025 to 2030, with the 25-39 age group the fastest-growing segment (<a href="https://www.grandviewresearch.com/horizon/outlook/specialty-coffee-market/india" target="_blank" style="color:var(--ink2);">Grand View Research</a>). North and West India are the new frontier.</p>
+        <p class="gap-text">The category is tipping. Tata Consumer Products reported 17% volume growth in its RTD segment in 2025. Nestlé partnered with Starbucks in February 2025 for retail RTD distribution. Sleepy Owl doubled revenue to Rs 44cr in FY25, cutting losses by 80%. <strong>These are FMCG validation signals, the same pattern that preceded the clean-label personal care boom.</strong></p>
+        <p class="gap-text">The specific gap is a QC-native, Indian-first RTD coffee brand built around Indian taste preferences: filter coffee DNA, cardamom, jaggery, South Indian origins, clean ingredients, no artificial flavourings. Sleepy Owl is growing but positioned as a Western-style cold brew. The Indian-first equivalent does not exist at scale.</p>
+      </div>
+      <div class="gap-col">
+        <h3>The India-specific distribution insight</h3>
+        <p class="gap-text">In the US, RTD coffee grew on the back of to-go culture: grab a bottle at the checkout counter on your way out. That behaviour does not exist in India the same way. Indians go to Starbucks to sit for hours, not to pick up and leave. <strong>Quick commerce is India's version of to-go.</strong> A consumer who wants coffee at home, before a workout, or at their desk opens Blinkit and it arrives in 10 minutes. The RTD brand built natively for that channel is solving for a behaviour that has no direct Western parallel.</p>
+        <div class="gap-stats" style="margin-top:16px;">
+          <div class="gs">
+            <div class="gs-n">44%</div>
+            <div class="gs-l">Coffee consumer penetration in India vs 85-87% in Japan. 75-80% of India's consumption still in South India.</div>
+            <span class="gs-src"><a href="https://coffeeboard.gov.in/Publications/Coffee_Consumption_2023.pdf" target="_blank">Coffee Board of India / CRISIL 2023</a></span>
+          </div>
+          <div class="gs">
+            <div class="gs-n">Rs 44cr</div>
+            <div class="gs-l">Sleepy Owl revenue FY25, doubled YoY with losses cut 80%, confirming category demand</div>
+            <span class="gs-src"><a href="https://pulse.d2cinsider.com/sleepy-owl-set-to-raise-%E2%82%B912-cr-with-gauri-khan-family-trust-reinvestment-accelerating-growth-in-indias-premium-d2c-coffee-market/" target="_blank">D2C Insider</a></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cs-block">
+      <div class="cs-label">Brands building in this space</div>
+      <div class="cs-row">
+        <div class="cs">
+          <div class="cs-name">Sleepy Owl</div>
+          <div class="cs-desc">India's clearest RTD coffee D2C play. Rs 44cr revenue FY25, doubled YoY. New Delhi-based, distributing through quick commerce and retail. Positioned as a Western cold brew. Not Indian-taste-profile-first.</div>
+          <span class="cs-tag ct-series">Angel rounds</span>
+        </div>
+        <div class="cs">
+          <div class="cs-name">Blue Tokai</div>
+          <div class="cs-desc">Premium specialty coffee brand. $72M+ raised, Deepika Padukone invested. Primarily a café chain, RTD is an extension, not a core product. 80+ cafés, strong brand, but not QC-native by design.</div>
+          <span class="cs-tag ct-series">Series C / $72M+</span>
+        </div>
+        <div class="cs">
+          <div class="cs-name">JustPour</div>
+          <div class="cs-desc">RTD coffee brand with Indian filter coffee positioning. Pre-seed stage, one of the earliest attempts at Indian-taste-first RTD. Early revenue, building distribution through D2C and quick commerce.</div>
+          <span class="cs-tag ct-seed">Pre-Seed</span>
+        </div>
+        <div class="cs">
+          <div class="cs-name">Rage Coffee</div>
+          <div class="cs-desc">Virat Kohli-backed functional coffee brand. Celebrity-led (Stellaris EP 7 archetype). Primarily instant and packaged coffee, RTD is an emerging format for them, not the core product.</div>
+          <span class="cs-tag ct-series">Series A / Celebrity-backed</span>
+        </div>
+      </div>
+    </div>
+    <div class="src-line">Sources: <a href="https://coffeeboard.gov.in/Publications/Coffee_Consumption_2023.pdf" target="_blank">Coffee Board of India / CRISIL 2023</a> <span style="color:var(--rule);padding:0 6px;">·</span> <a href="https://www.mordorintelligence.com/industry-reports/india-ready-to-drink-rtd-coffee-market" target="_blank">Mordor Intelligence</a> <span style="color:var(--rule);padding:0 6px;">·</span> <a href="https://pulse.d2cinsider.com/sleepy-owl-set-to-raise-%E2%82%B912-cr-with-gauri-khan-family-trust-reinvestment-accelerating-growth-in-indias-premium-d2c-coffee-market/" target="_blank">D2C Insider / Sleepy Owl</a> <span style="color:var(--rule);padding:0 6px;">·</span> <a href="https://www.verifiedmarketresearch.com/product/india-rtd-coffee-market/" target="_blank">Verified Market Research</a></div>
+  </div>
+
+  <!-- GAP 4: CLEAN HOME CARE -->
+  <!-- GAP 4: CLEAN HOME CARE -->
+  <div class="gap-block">
+    <div class="gap-header">
+      <div class="gap-title-block">
+        <div class="gap-num">Gap 04</div>
+        <div class="gap-title">Clean Home Care<br><em>Rising toxin awareness, no dominant D2C brand yet</em></div>
+        <div class="gap-sub">Surface cleaners, dishwash, floor care, HUL and Reckitt's domain, no clean-label D2C winner yet</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-n">14.96%</div>
+        <div class="stat-l">CAGR India household cleaners market 2025 to 2033, from $10.35B to $36.31B</div>
+        <span class="stat-src"><a href="https://www.imarcgroup.com/india-household-cleaners-market" target="_blank">IMARC Group</a></span>
+      </div>
+    </div>
+
+    <div class="gap-body">
+      <div class="gap-col">
+        <h3>What I noticed</h3>
+        <p class="gap-text">The home care shelf in India is dominated by HUL (Vim, Domex, Surf Excel), Reckitt (Harpic, Dettol, Lizol), and Godrej. Every product category on that shelf, surface cleaners, dishwash liquid, floor cleaner, toilet cleaner, uses chlorine-heavy, phosphate-laden formulations with artificial fragrances and no ingredient transparency. These brands have built dominant distribution over decades and have no structural incentive to reformulate.</p>
+        <p class="gap-text">Consumer awareness of chemical exposure in everyday household products is growing fast, driven by the same label-reading culture that reshaped personal care. Growing awareness around ingredient transparency and chemical exposure in daily-use products is pushing urban consumers to ask the same questions about what they use to clean their kitchen counter as they do about what they put on their skin.</p>
+        <p class="gap-text">D2C home care funding jumped 260% in 2025, from $11.1M to $39.8M (Tracxn). That jump from a tiny base signals the category is tipping: early founders are appearing, early capital is arriving, and no dominant winner has emerged yet.</p>
+      </div>
+      <div class="gap-col">
+        <h3>The data behind it</h3>
+        <div class="gap-stats">
+          <div class="gs">
+            <div class="gs-n">$10.35B</div>
+            <div class="gs-l">India household cleaners market 2024, growing at 14.96% CAGR to $36.31B by 2033</div>
+            <span class="gs-src"><a href="https://www.imarcgroup.com/india-household-cleaners-market" target="_blank">IMARC Group</a></span>
+          </div>
+          <div class="gs">
+            <div class="gs-n">260%</div>
+            <div class="gs-l">rise in D2C home care brand funding in 2025 vs 2024, from $11.1M to $39.8M</div>
+            <span class="gs-src"><a href="https://tracxn.com/d/trending-business-models/startups-in-d2c-home-care-brands/__zVKwMyQ52J_fq6ci-DMPaJEd_fmEsq8CQ1zRUrGnVUU" target="_blank">Tracxn 2025</a></span>
+          </div>
+        </div>
+        <p class="gap-text" style="margin-top:16px;">High repeat purchase: households buy surface cleaner, dishwash liquid, and floor cleaner every 2-4 weeks. That frequency is the foundation of a subscription-first D2C brand. The incumbent brands own the kirana shelf. The clean-label brand owns the subscription reorder.</p>
+      </div>
+    </div>
+
+    <div class="cs-block">
+      <div class="cs-label">Brands building in this space</div>
+      <div class="cs-row">
+        <div class="cs">
+          <div class="cs-name">The Better Home</div>
+          <div class="cs-desc">Plant-based, eco-friendly home care. D2C-first, clean ingredients, strong packaging. One of the earliest and most visible entrants in the clean home care space. Growing through subscription model.</div>
+          <span class="cs-tag ct-seed">Seed / Early</span>
+        </div>
+        <div class="cs">
+          <div class="cs-name">Koparo</div>
+          <div class="cs-desc">Plant-based home cleaning products. Coconut-derived surfactants, no harsh chemicals, biodegradable. D2C-first with quick commerce distribution. Growing in urban metros among health-conscious households.</div>
+          <span class="cs-tag ct-seed">Seed</span>
+        </div>
+        <div class="cs">
+          <div class="cs-name">Beco</div>
+          <div class="cs-desc">Sustainable home care and personal care. Bamboo-based products, compostable packaging, plant-derived formulations. Raised seed funding, distributing across D2C and Blinkit. Sustainability and clean ingredients as dual moat.</div>
+          <span class="cs-tag ct-seed">Seed / Raised</span>
+        </div>
+        <div class="cs">
+          <div class="cs-name">Honest Home Co</div>
+          <div class="cs-desc">Clean-label home care brand with ingredient transparency as the core identity. Plant-derived formulations across surface cleaners, dishwash, and floor care. Early stage, D2C-first, growing through community and creator marketing.</div>
+          <span class="cs-tag ct-seed">Early Stage</span>
+        </div>
+      </div>
+    </div>
+    <div class="src-line">Sources: <a href="https://www.imarcgroup.com/india-household-cleaners-market" target="_blank">IMARC Group / Household Cleaners</a> <span style="color:var(--rule);padding:0 6px;">·</span> <a href="https://tracxn.com/d/trending-business-models/startups-in-d2c-home-care-brands/__zVKwMyQ52J_fq6ci-DMPaJEd_fmEsq8CQ1zRUrGnVUU" target="_blank">Tracxn / D2C Home Care 2025</a> <span style="color:var(--rule);padding:0 6px;">·</span> <a href="https://www.researchandmarkets.com/report/india-household-cleaners-market" target="_blank">ResearchAndMarkets</a></div>
+  </div>
+
+  <!-- GAP 5: THIRD SPACES -->
+  <div class="gap-block">
+    <div class="gap-header">
+      <div class="gap-title-block">
+        <div class="gap-num">Gap 05</div>
+        <div class="gap-title">Third Spaces<br><em>and the Going-Out Economy</em></div>
+        <div class="gap-sub">Premium community spaces that are not cafés, not bars, not restaurants, a new category of destination built around identity and belonging</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-n">17.8%</div>
+        <div class="stat-l">CAGR India private members clubs market, INR 576cr in 2024 to INR 941cr by 2027</div>
+        <span class="stat-src"><a href="https://www.dezerv.in/blog/private-clubs/" target="_blank">Dezerv Research</a></span>
+      </div>
+    </div>
+
+    <div class="gap-body">
+      <div class="gap-col">
+        <h3>What I noticed</h3>
+        <p class="gap-text">65% of Indians preferred dining-in over delivery in 2025, up from 43% in 2024. Urban Indians are stepping out more, spending more on experiences, and looking for spaces that reflect who they are, not just where they eat. The going-out economy is real and growing. What I noticed is that the physical space layer, the premium community destination that is not a café and not a bar, is almost entirely unbuilt at scale.</p>
+        <p class="gap-text">The demand side is clear. The supply side is the constraint. Conversations with people building in this space consistently point to the same friction: quality venue supply in India is fragmented, inconsistently operated, and difficult to scale. The brand that solves venue quality, community programming, and membership experience simultaneously is the one that scales nationally.</p>
+        <p class="gap-text"><strong>Courtyard in Bengaluru is the clearest early example of what this format looks like.</strong> An open and adaptive multi-level space that brings together food, culture, and creativity — an open-air lawn, a wine bar, a vinyl listening bar, a glasshouse for workshops and pop-ups. It is not a café and not a restaurant. It is a destination people come to for the experience of being somewhere that reflects their identity. The format works. The question is which brand takes it from one city to ten.</p>
+      </div>
+      <div class="gap-col">
+        <h3>The data behind it</h3>
+        <div class="gap-stats">
+          <div class="gs">
+            <div class="gs-n">17.8%</div>
+            <div class="gs-l">CAGR India private members clubs, INR 576cr to INR 941cr by 2027</div>
+            <span class="gs-src"><a href="https://www.dezerv.in/blog/private-clubs/" target="_blank">Dezerv Research</a></span>
+          </div>
+          <div class="gs">
+            <div class="gs-n">65%</div>
+            <div class="gs-l">of Indians prefer dining-in over delivery in 2025, up from 43% in 2024</div>
+            <span class="gs-src"><a href="https://www.restaurantindia.in/article/redefining-nightlife-economy-creativity-powering-india-after-dark-culture.14735" target="_blank">Restaurant India</a></span>
+          </div>
+          <div class="gs">
+            <div class="gs-n">$18.83B</div>
+            <div class="gs-l">India café and bar market in 2025, growing at 9.38% CAGR to $30B</div>
+            <span class="gs-src"><a href="https://www.imarcgroup.com/india-cafe-bar-market" target="_blank">IMARC Group</a></span>
+          </div>
+          <div class="gs">
+            <div class="gs-n">90x</div>
+            <div class="gs-l">growth in urban Indian spending on local experiences in 2025 vs 2024, with Rs 4,000-5,000 same-day impulse bookings becoming common</div>
+            <span class="gs-src"><a href="https://www.businesstoday.in/impact-feature/story/indias-experience-economy-moves-beyond-holidays-as-urban-consumers-spend-90x-more-on-local-activities-in-2025-521839-2026-03-23" target="_blank">Alive Experience Study / BusinessToday 2026</a></span>
+          </div>
+        </div>
+        <p class="gap-text" style="margin-top:16px;">District by Zomato proves the demand exists at scale. Soho House entering Mumbai and Delhi validates the premium end. BLVD and Quorums are proving the members club format in metros. The accessible-premium middle, Rs 15,000-30,000 annual membership, community-first, multi-city, is the unbuilt layer.</p>
+      </div>
+    </div>
+    <div class="src-line">Sources: <a href="https://www.dezerv.in/blog/private-clubs/" target="_blank">Dezerv / Private Clubs India</a> <span style="color:var(--rule);padding:0 6px;">·</span> <a href="https://www.restaurantindia.in/article/redefining-nightlife-economy-creativity-powering-india-after-dark-culture.14735" target="_blank">Restaurant India 2025</a> <span style="color:var(--rule);padding:0 6px;">·</span> <a href="https://www.businesstoday.in/impact-feature/story/indias-experience-economy-moves-beyond-holidays-as-urban-consumers-spend-90x-more-on-local-activities-in-2025-521839-2026-03-23" target="_blank">Alive Experience Study / BusinessToday 2026</a></div>
+  </div>
+</section>
+
+
+<!-- 03 WHY ME -->
+<section class="wrap" id="why">
+  <div class="s-label">03 / Why I Can Do This</div>
+  <h2>I'm Varchas Manohar.<br><em>Generalist at Vumonic Datalabs.</em></h2>
+  <p class="prose">Went from intern to owning product, data operations, and GTM in a founder's office. Five things from that time that I think are directly relevant.</p>
+
+  <div class="why-list" style="margin-top:28px;">
+    <div class="why-item">
+      <div class="why-n">01</div>
+      <div>
+        <div class="why-label">Pattern recognition across data</div>
+        <div class="why-head">Built a system linking 1.3M consumer transactions to stock tickers, then proved it with financial backtesting</div>
+        <div class="why-body">The work required holding two things at once: what the data could do technically and what a hedge fund needed to trust it commercially. Same skill: what the data can do technically and what a portfolio decision needs to trust it.</div>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-n">02</div>
+      <div>
+        <div class="why-label">Root cause before recommendation</div>
+        <div class="why-head">Three weeks into my internship, traced client complaints to a pipeline root cause and freed up 30-40% of the data team's time</div>
+        <div class="why-body">The same instinct applies here: the clean home care gap is not a coincidence, it's a structural pattern in how Indian FMCG capital has been deployed. Understanding why a gap exists is more useful than just identifying that it does.</div>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-n">03</div>
+      <div>
+        <div class="why-label">Built the sales pipeline from zero</div>
+        <div class="why-head">Grew Vumonic's pipeline to 1,000+ deals and 2,000+ clients in a two-person team</div>
+        <div class="why-body">Sourcing deals for a fund is structurally similar. Find founders before they are obvious, develop a view before a deck exists, form conviction independently. Building a pipeline from nothing is the same muscle either way.</div>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-n">04</div>
+      <div>
+        <div class="why-label">Learned whatever the job needed</div>
+        <div class="why-head">Taught myself how to run APIs and shipped a production website in 72 hours when no developer was available</div>
+        <div class="why-body">Sector mapping, competitive analysis, founder outreach. Whatever the research process needs, I build it rather than wait for it to exist.</div>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-n">05</div>
+      <div>
+        <div class="why-label">Product and GTM simultaneously</div>
+        <div class="why-head">Supported M&amp;A due diligence while running client-facing sales and managing data delivery</div>
+        <div class="why-body">Working across multiple functions without losing thread is not a skill I built separately. It's the only mode I've worked in since day one.</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:48px;">
+    <p style="font-family:'DM Mono',monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:18px;">Where I can contribute</p>
+    <div class="contrib">
+      <div class="cc">
+        <div class="cc-title">Deal Sourcing</div>
+        <div class="cc-body">Proactive founder identification in white-space categories before deals arrive inbound. The five analyses above are the sample output. Continuous, systematic, sourced.</div>
+      </div>
+      <div class="cc">
+        <div class="cc-title">Market Intelligence</div>
+        <div class="cc-body">Ongoing category tracking across consumer brands sub-sectors, funding signals, FMCG entry patterns, founder movement, consumer behaviour shifts. Delivered in a format the team can act on.</div>
+      </div>
+      <div class="cc">
+        <div class="cc-title">Investment Evaluation</div>
+        <div class="cc-body">First-pass assessment of inbound deals: founder background, market sizing, competitive positioning, and fit against how Stellaris thinks about consumer brands. Calibrated to how the fund actually decides.</div>
+      </div>
+      <div class="cc">
+        <div class="cc-title">Portfolio Pattern Recognition</div>
+        <div class="cc-body">Surfacing concentration risks, collaboration opportunities, and category gaps across the brands portfolio, the work that falls through the gap in any small team with high deal volume.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta">
+  <div class="cta-in">
+    <h2>I want to join<br><em>Stellaris's investment team.</em></h2>
+    <p class="cta-body">Based in Bengaluru. Happy to get on a call or go deeper on any part of this.</p>
+    <div class="cta-btns">
+      <a class="btn btn-p" href="https://www.linkedin.com/in/varchasmanohar/" target="_blank">LinkedIn: Varchas Manohar</a>
+      <a class="btn btn-s" href="mailto:varchasmanohar@gmail.com">varchasmanohar@gmail.com</a>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
